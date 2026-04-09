@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声掛けカウンター</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="chart.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1 class="header-title">声掛けカウンター</h1>
+    </header>
+
+    <nav class="tab-bar">
+      <button class="tab-btn tab-btn--active" data-tab="counter">今日の記録</button>
+      <button class="tab-btn" data-tab="trend">トレンド</button>
+      <button class="tab-btn" data-tab="summary">月間まとめ</button>
+    </nav>
+
+    <!-- タブ1: カウンター画面 -->
+    <section id="screen-counter" class="screen">
+      <div class="date-nav">
+        <button class="date-nav-btn" id="btn-prev-day" aria-label="前日">&larr;</button>
+        <input type="date" id="date-picker" class="date-input">
+        <button class="date-nav-btn" id="btn-next-day" aria-label="翌日">&rarr;</button>
+        <button class="btn-today" id="btn-today">今日</button>
+      </div>
+
+      <div id="counter-list" class="counter-list"></div>
+
+      <div class="rate-grid">
+        <div class="rate-item">
+          <span class="rate-label">会話化率</span>
+          <span class="rate-value" id="rate-conversation">--</span>
+        </div>
+        <div class="rate-item">
+          <span class="rate-label">ニーズ把握率</span>
+          <span class="rate-value" id="rate-needs">--</span>
+        </div>
+        <div class="rate-item">
+          <span class="rate-label">提案化率</span>
+          <span class="rate-value" id="rate-proposal">--</span>
+        </div>
+        <div class="rate-item">
+          <span class="rate-label">アポ率</span>
+          <span class="rate-value" id="rate-appointment">--</span>
+        </div>
+        <div class="rate-item rate-item--highlight">
+          <span class="rate-label">成約率</span>
+          <span class="rate-value" id="rate-contract">--</span>
+        </div>
+      </div>
+
+      <div class="memo-section">
+        <textarea id="daily-memo" class="memo-input" rows="2"
+          placeholder="雨で来客少なめ / 午前は高齢層多め / NISAの反応あり"></textarea>
+      </div>
+
+      <!-- 詳細入力セクション -->
+      <div class="detail-section">
+        <!-- 断り理由 -->
+        <button class="detail-toggle" data-target="reject-detail">断り理由（任意）</button>
+        <div id="reject-detail" class="detail-content hidden">
+          <p class="detail-compare" id="reject-compare"></p>
+          <p class="detail-warn hidden" id="reject-warn"></p>
+          <div id="reject-reasons-list"></div>
+        </div>
+
+        <!-- 商品カテゴリ -->
+        <button class="detail-toggle" data-target="product-detail">商品カテゴリ（任意）</button>
+        <div id="product-detail" class="detail-content hidden">
+          <div id="product-categories-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- タブ2: トレンド画面 -->
+    <section id="screen-trend" class="screen hidden">
+      <div class="period-selector">
+        <button class="period-btn period-btn--active" data-days="7">7日</button>
+        <button class="period-btn" data-days="14">14日</button>
+        <button class="period-btn" data-days="30">30日</button>
+      </div>
+      <div class="chart-container">
+        <canvas id="trend-chart"></canvas>
+      </div>
+      <p id="trend-message" class="trend-message hidden"></p>
+    </section>
+
+    <!-- タブ3: 月間まとめ画面 -->
+    <section id="screen-summary" class="screen hidden">
+      <div class="month-nav">
+        <button class="date-nav-btn" id="btn-prev-month" aria-label="前月">&larr;</button>
+        <input type="month" id="month-picker" class="date-input">
+        <button class="date-nav-btn" id="btn-next-month" aria-label="翌月">&rarr;</button>
+      </div>
+
+      <div id="summary-content"></div>
+
+      <div class="action-bar">
+        <button class="btn btn-secondary" id="btn-export">エクスポート (JSON)</button>
+        <button class="btn btn-danger" id="btn-reset">データリセット</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
